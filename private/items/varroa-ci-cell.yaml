@@ -21,7 +21,7 @@ items:
                                     // Pinned to the same golangci-lint version as the
                                     // varroa-jenkins workflows. An unpinned linter turns this
                                     // stage red on unchanged code when a release ships.
-                                    sh 'go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.12.2'
+                                    sh 'go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.14.0'
                                     sh 'golangci-lint run --timeout 10m ./...'
                                 }
                             }
