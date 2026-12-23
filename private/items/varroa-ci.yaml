@@ -22,7 +22,9 @@ items:
                                     // own workflows. With @latest a golangci-lint release lands
                                     // mid-week and this stage goes red on code nobody touched.
                                     sh 'go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.14.0'
-                                    sh 'golangci-lint run --timeout 10m ./...'
+                                    // The container limit is 6Gi. Without a heap limit, the kernel
+                                    // kills a run that has a cold cache.
+                                    sh 'GOMEMLIMIT=4GiB golangci-lint run --timeout 10m ./...'
                                 }
                             }
                         }
@@ -61,7 +63,8 @@ items:
                                     // own workflows. With @latest a govulncheck release can turn
                                     // this stage red on code nobody touched.
                                     sh 'go install golang.org/x/vuln/cmd/govulncheck@v1.9.0'
-                                    sh 'govulncheck ./...'
+                                    // The heap limit keeps the scan below the 6Gi container limit.
+                                    sh 'GOMEMLIMIT=3GiB govulncheck ./...'
                                 }
                             }
                         }
@@ -82,7 +85,9 @@ items:
                                     env.GIT_COMMIT = scmVars.GIT_COMMIT
                                 }
                                 container('kaniko') {
-                                    sh 'set -e; /kaniko/executor --context "$WORKSPACE" --dockerfile Dockerfile --build-arg GIT_SHA=$GIT_COMMIT --build-arg GIT_BRANCH=' + params.branch + ' --no-push'
+                                    // kaniko has no named build context. Without --skip-unused-stages,
+                                    // it pulls the context name of the unused prebuilt stage as an image.
+                                    sh 'set -e; /kaniko/executor --context "$WORKSPACE" --dockerfile Dockerfile --skip-unused-stages --build-arg GIT_SHA=$GIT_COMMIT --build-arg GIT_BRANCH=' + params.branch + ' --no-push'
                                 }
                             }
                         }
@@ -91,7 +96,7 @@ items:
                             steps {
                                 checkout scmGit(branches: [[name: params.branch]], userRemoteConfigs: [[url: 'git@github.com:bambash/varroa-jenkins.git', credentialsId: 'varroa-ci-deploy-key']])
                                 container('kaniko') {
-                                    sh """/kaniko/executor --context "$WORKSPACE/frontend" --dockerfile frontend/Dockerfile --no-push"""
+                                    sh """/kaniko/executor --context "$WORKSPACE/frontend" --dockerfile frontend/Dockerfile --skip-unused-stages --no-push"""
                                 }
                             }
                         }
