@@ -91,7 +91,7 @@ items:
                             }
                         }
                         stage('Image-Backend') {
-                            agent { label 'varroaci-kaniko' }
+                            agent { label 'varroaci-kaniko-large' }
                             steps {
                                 script {
                                     def scmVars = checkout(scmGit(branches: [[name: params.branch]], userRemoteConfigs: [[url: 'git@github.com:bambash/varroa-jenkins.git', credentialsId: 'varroa-ci-deploy-key']]))

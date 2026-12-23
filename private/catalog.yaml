@@ -11,6 +11,14 @@ items:
     version: "2.8.0"
     tags: [node, e2e, playwright]
 
+  - type: podtemplate
+    name: kaniko-large
+    displayName: "Kaniko Image Builder (large)"
+    description: "The kaniko agent with a memory request of 6 GiB and a limit of 8 GiB, for an image build that saves a large Go stage."
+    path: pod-templates/kaniko-large.yaml
+    version: "1.0.0"
+    tags: [kaniko, images]
+
   - type: plugin
     name: varroa-mcp-tools
     displayName: "Varroa MCP Tools"
@@ -24,15 +32,15 @@ items:
     displayName: "Varroa CI (Dogfood)"
     description: "Declarative pipeline that builds and tests varroa-jenkins on a Varroa-managed controller: lint, race tests, generated-code drift checks, vulncheck, frontend, and no-push kaniko image builds."
     path: items/varroa-ci.yaml
-    version: "1.7.1"
+    version: "1.7.2"
     tags: [job, ci, dogfood]
 
   - type: item
     name: varroa-ci-cell
     displayName: "Varroa CI (Dogfood, cell tenant)"
-    description: "The varroa-ci dogfood pipeline for a pipelines tenant on a cell: the same seven stages on the tenant's lifted pod templates (labels varroaci-golang, varroaci-node20, varroaci-kaniko), with junit reports and archived artifacts. Compose it with the golang, kaniko, and node20-playwright pod templates; project the deploy key as an sshPrivateKey tenant credential with id varroa-ci-deploy-key."
+    description: "The varroa-ci dogfood pipeline for a pipelines tenant on a cell: the same seven stages on the tenant's lifted pod templates (labels varroaci-golang, varroaci-node20, varroaci-kaniko, varroaci-kaniko-large), with junit reports and archived artifacts. Compose it with the golang, kaniko, kaniko-large, and node20-playwright pod templates; project the deploy key as an sshPrivateKey tenant credential with id varroa-ci-deploy-key."
     path: items/varroa-ci-cell.yaml
-    version: "1.2.1"
+    version: "1.2.2"
     tags: [job, ci, dogfood, cell]
 
   - type: jcasc
