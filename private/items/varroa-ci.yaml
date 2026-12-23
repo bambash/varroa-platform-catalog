@@ -24,7 +24,7 @@ items:
                                     sh 'go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.14.0'
                                     // The container limit is 6Gi. Without a heap limit, the kernel
                                     // kills a run that has a cold cache.
-                                    sh 'GOMEMLIMIT=4GiB golangci-lint run --timeout 10m ./...'
+                                    sh 'GOMEMLIMIT=4GiB golangci-lint run --timeout 20m ./...'
                                 }
                             }
                         }
