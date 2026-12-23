@@ -1,0 +1,15 @@
+# For an image build that saves a large Go stage. The varroa-jenkins backend build
+# needs 5.5 GiB of memory at its peak, and the kaniko template has a limit of 4 GiB.
+- name: kaniko-large
+  label: kaniko-large
+  idleMinutes: 0
+  podRetention: "never"
+  containers:
+    - name: kaniko
+      image: gcr.io/kaniko-project/executor:debug
+      command: /busybox/cat
+      ttyEnabled: true
+      resourceRequestCpu: "1"
+      resourceRequestMemory: "6Gi"
+      resourceLimitCpu: "2"
+      resourceLimitMemory: "8Gi"
